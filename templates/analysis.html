@@ -1,0 +1,166 @@
+<!-- graphocal analysis -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attack Category Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #df9fd6, #ab43f0);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 80%;
+            max-width: 1000px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        .top-graph {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .top-graph img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        .content {
+            display: flex;
+            width: 100%;
+        }
+        .form-section {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        h2 {
+            color: #4a148c;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        select {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 2px solid #4a148c;
+            background: #f9f9f9;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(135deg, #f18ee2, #9a9695);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #ff4b2b, #ff416c);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .graph-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        p {
+            color: rgb(248, 141, 159);
+            font-weight: 600;
+            text-align: center;
+        }
+        .back-btn {
+            background-color: #5bc0be;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        .back-btn:hover {
+            background-color: #1c7c8c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="content">
+            <!-- Left Side: Form -->
+            <div class="form-section">
+                <h2>Attack Category vs Feature Frequency</h2>
+                <form action="/analysis" method="POST">
+                    <label for="attack_cat">Select Attack Category:</label>
+                    <select name="attack_cat" id="attack_cat">
+
+                        <option value="normal">Normal</option>
+                        <option value="witty">Witty</option>
+                        <option value="code_red1">Code Red </option>
+                        <option value="nimda">Nimda</option>
+                        <option value="slammer">Slammer</option>
+
+                    </select>
+    
+                    <label for="feature">Select Feature:</label>
+                    <select name="feature" id="feature">
+                        <option value="Packet size (B)">Packet size (B)</option>
+                        <option value="Number of announced NLRI prefixes">Number of announced NLRI prefixes</option>
+                        <option value="Number of announcements">Number of announcements</option>
+                        <option value="Number of Interior Gateway Protocol (IGP) packets">Number of IGP packets</option>
+                        <option value="Maximum edit distance">Maximum edit distance</option>
+                        <option value="Number of withdrawn NLRI prefixes">Number of withdrawn NLRI prefixes</option>
+                    </select>
+    
+                    <button type="submit">Generate Graph</button>
+                </form>
+            </div>
+    
+            <!-- Right Side: Graph -->
+            <div class="graph-section">
+                {% if graph %}
+                    <img src="data:image/png;base64,{{ graph }}" alt="Attack vs Feature Graph">
+                {% else %}
+                    <p>No graph available</p>
+                {% endif %}
+            </div>
+        </div>
+        <a href="/" class="back-btn">Home</a>
+    </div>
+</body>
+</html>

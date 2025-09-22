@@ -1,0 +1,473 @@
+/* General Styles */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;600&family=Share+Tech+Mono&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;600&family=Inter:wght@300;400;500&family=Fira+Code:wght@400&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif; /* Neat and readable for website */
+    color: #ffffff; /* White text for a dark theme */
+    background-color: #0a0a0a; /* Dark cyber theme */
+    box-sizing: border-box;
+}
+
+h1, h2, h3 {
+    font-family: 'Mulish', sans-serif; /* Titles and Headings */
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+code, .terminal-text {
+    font-family: 'Fira Code', monospace; /* For code-like elements */
+}
+
+
+
+/* Navigation Bar */
+/* Navigation Bar */
+nav {
+    background: linear-gradient(135deg, #c18ab9, #f8c8e8);
+    padding: 5px 0; /* Reduced padding for smaller height */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Align items to the right */
+    height: 60px; /* Slightly increased height */
+}
+
+.navbar-header {
+    display: flex;
+    align-items: center;
+    margin-left: 5px; /* Adjust as needed */
+    position: absolute;
+    left: 2%; /* Start from the center */
+}
+
+.fa-shield-alt {
+    font-size: 28px; /* Increased icon size */
+    color: rgb(43, 42, 42); /* Icon color */
+    margin-right: 10px; /* Space between icon and title */
+}
+
+.title {
+    font-size: 28px; /* Increased title size */
+    font-weight: bold;
+    color: rgb(44, 43, 43);
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+    margin: 0;
+    margin-right: 5%; /* Adjust as needed */
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 10px;
+}
+
+nav ul li a {
+    color:  #3b3e43;
+    text-decoration: none;
+    font-size: 18px; /* Slightly larger font size */
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #c7a6ea;
+}
+/* Home Section Styling */
+#home {
+    text-align: right;
+    padding: 20px;
+    padding-bottom: 100px; /* Pushes next section down */
+    background: linear-gradient(135deg, #f183e1, #a0bad8),
+                url('worm1.webp');
+    background-size: cover;
+    background-blend-mode: soft-light;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-end;
+    color: white;
+    position: relative;
+    
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents repeating */ /* Ensures it only takes up the screen height */
+    overflow: hidden; /* Prevents scrolling due to oversized background */
+    
+    
+}
+
+/* Home Content Styling */
+.home-content {
+    position: relative;
+    z-index: 10;
+    margin-top: 120px; /* Adjusted for better spacing */
+    margin-right: 10%;
+    text-align: center;
+}
+
+/* Title Styling */
+#worm-title {
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+    white-space: nowrap;
+    display: block;
+    margin-bottom: 20px;
+    padding-right: 63px;
+    animation: fadeIn 1.5s ease-in-out, bounce 2s infinite ease-in-out;
+}
+
+/* Malware Skull Icon Styling */
+#malware-icon {
+    font-size: 80px; /* Adjust size */
+    color: white; /* White color */
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    animation: fadeIn 1.5s ease-in-out, bounce 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6)); /* Glowing effect */
+}
+
+/* Abstract Button */
+#abstract-btn {
+    background: #d0aad4;
+    border: none;
+    color: #19191a;
+    padding: 12px 24px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 5px;
+    position: absolute;
+    right: 5%;
+    top: 55%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+/* Abstract Text */
+#abstract-text {
+    display: none;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 15px;
+    border-radius: 10px;
+    width: 380px;
+    max-width: 90%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    text-align: left;
+    color: white;
+    position: absolute;
+    right: calc(5% + 120px);
+    top: 65%;
+    transform: translateY(-50%);
+    backdrop-filter: blur(6px);
+    font-size: 18px;
+    line-height: 1.5;
+    border: 2px solid white;
+    z-index: 10;
+    
+        right: calc(8% + 80px); /* Move closer horizontally */
+        top: 60%; /* Move slightly upwards */
+    
+    
+}
+
+/* Images Section Styling */
+#images-section {
+    background: linear-gradient(135deg, #dccaf4, #ffffff);
+    text-align: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 50px 20px; /* Increased top padding */
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Worm Container - Square Cards */
+.worm-container {
+    background: linear-gradient(135deg, #df9fd6, #f8c8e8);
+    border-radius: 10px;
+    padding: 45px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease-in-out, transform 0.2s ease-in-out;
+    position: relative;
+}
+
+/* Hover Effect - Light Glow */
+.worm-container:hover {
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+    transform: scale(1.02);
+}
+
+/* Active Selection Effect - When Clicked */
+.worm-container.selected {
+    box-shadow: 0px 0px 20px rgba(255, 107, 107, 0.7);
+    transform: scale(1.05);
+}
+
+/* Image Styling */
+.worm-container img {
+    width: 100%;
+    height: 70%;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Title Styling */
+.worm-container h3 {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    color:#b174f2;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+    width: 90%;
+}
+
+/* Read More Button */
+.worm-container button {
+    background: linear-gradient(135deg, #c7a6ea, #89a3cf);
+    border: none;
+    color: rgb(242, 244, 246);
+    padding: 10px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 80%;
+    transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+    margin-top: auto;
+}
+
+/* Button Hover Effect */
+.worm-container button:hover {
+    background: #eb85e7;
+    transform: scale(1.05);
+}
+
+/* Button Click Effect */
+.worm-container button:active {
+    transform: scale(1);
+}
+
+/* 📌 RESPONSIVE DESIGN - For Smaller Screens */
+@media (max-width: 768px) {
+    #worm-title {
+        font-size: 32px; /* Smaller text for small screens */
+        white-space: normal; /* Allow text to wrap */
+        text-align: center;
+    }
+
+    #abstract-btn {
+        font-size: 14px;
+        padding: 10px 18px;
+        right: 50%;
+        transform: translate(50%, -50%);
+        top: 75%;
+    }
+
+    #abstract-text {
+        width: 90%;
+        right: 50%;
+        transform: translate(50%, -50%);
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    /* Adjust Image Grid for Smaller Screens */
+    #images-section {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px; /* Reduce gap for compact view */
+    }
+}
+
+@media (max-width: 480px) {
+    #malware-icon {
+        font-size: 50px; /* Reduce size on small screens */
+        margin-top: 5px;
+    }
+
+    .home-content {
+        margin-top: 80px; /* Adjust spacing */
+    }
+}
+
+
+/* Show Abstract Content */
+#abstract-text.visible {
+    display: block;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+/* Skull Icon Animation */
+@keyframes moveSideways {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(20px); /* Moves 20px to the right */
+    }
+}
+
+/* Images Section */
+/* Images Section - Grid Layout */
+#images-section {
+    background: linear-gradient(135deg, #dccaf4, #ffffff);
+    text-align: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 80px 20px 20px; /* Increased padding to push the section down */
+    min-height: 100vh;
+    box-sizing: border-box; /* Added margin to move it further down */
+}
+
+
+/* Worm Container - Square Cards */
+.worm-container {
+    background: linear-gradient(135deg, #df9fd6, #f8c8e8);
+    border-radius: 10px;
+    padding: 45px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease-in-out, transform 0.2s ease-in-out;
+    position: relative;
+}
+
+/* Hover Effect - Light Glow */
+.worm-container:hover {
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+    transform: scale(1.02);
+}
+
+/* Active Selection Effect - When Clicked */
+.worm-container.selected {
+    box-shadow: 0px 0px 20px rgba(255, 107, 107, 0.7);
+    transform: scale(1.05);
+}
+
+/* Image Styling */
+.worm-container img {
+    width: 100%;
+    height: 70%;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Title Styling - Fixed Position */
+.worm-container h3 {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    color:#b174f2;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+    width: 90%;
+}
+
+/* Read More Button */
+.worm-container button {
+    background: linear-gradient(135deg, #c7a6ea, #89a3cf);
+    border: none;
+    color: rgb(242, 244, 246);
+    padding: 10px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 80%;
+    transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+    margin-top: auto;
+}
+
+/* Button Hover Effect */
+.worm-container button:hover {
+    background: #eb85e7;
+    transform: scale(1.05);
+}
+
+/* Button Click Effect */
+.worm-container button:active {
+    transform: scale(1);
+}
+
+
+
+/* Description Section */
+#description-section {
+    background: linear-gradient(135deg, #c7a6ea, #89a3cf);
+    
+    text-align: center;
+    padding: 50px;
+  
+}
+.worm-desc {
+    display: none;
+    background: linear-gradient(135deg, #e6f0ff, #ffffff);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px auto;
+    width: 60%;
+    transition: 0.3s;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    color:#0a0a0a;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+/* Abstract Section */
+.hidden {
+    display: none;
+}

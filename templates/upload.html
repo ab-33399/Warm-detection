@@ -1,0 +1,129 @@
+<!-- code for the upload of signature-based -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worm Detection System</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #df9fd6, #ab43f0);
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background:white; /* Dark contrast to background */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.3);
+    
+}
+
+h1, h2 {
+    color: #171718; /* Bright yellow for contrast */
+}
+
+.upload-box {
+    margin-top: 20px;
+    padding: 20px;
+    background: #29293d; /* Dark contrast to container */
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.2);
+    
+}
+.upload-box h2{
+    color: rgb(255, 253, 253);
+}
+
+.file-input {
+    display: block;
+    margin: 10px auto;
+    color: white;
+}
+
+.upload-btn {
+    background: #296387;
+    color: rgb(247, 247, 247);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.upload-btn:hover {
+    background-color: #84c4e0;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    background: #29293d; /* Dark for contrast */
+    color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #89866e;
+    text-align: center;
+}
+
+th {
+    background: #3b627a;
+    color: black;
+    font-weight: bold;
+}
+
+td {
+   background: #29293d;
+}
+
+tr:hover td {
+    background: #484873;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Worm Detection System</h1>
+        <div class="upload-box">
+            <h2>Upload a File for Signature-Based Detection</h2>
+            <form action="/signdetect" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" class="file-input" required>
+                <button type="submit" class="upload-btn">Run Signature-Based Detection</button>
+            </form>
+        </div>
+        <h2>Worm Signatures</h2>
+        <div class="table-responsive">
+            <table>
+                <tr>
+                    <th>Worm</th>
+                    <th>Signature</th>
+                </tr>
+                <tr><td>Code Red</td><td>GET /default.ida?XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</td></tr>
+                <tr><td>Slammer</td><td>04 01 01 01 01 01 01 01 eb 0f 90 90 90 90 90 90</td></tr>
+                <tr><td>Witty</td><td>Witty: too hot for you</td></tr>
+                <tr><td>Nimda</td><td>readme.exe</td></tr>
+                <tr><td>Normal Text</td><td>No malicious patterns</td></tr>
+            </table>
+        </div>
+        
+    </div>
+</body>
+</html>

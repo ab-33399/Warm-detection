@@ -1,0 +1,87 @@
+<!-- result page for signature-based -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #df9fd6, #a66ccd);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.2);
+        }
+        h1 {
+            color:#123456;
+        }
+        .results-box {
+            margin-top: 20px;
+            padding: 20px;
+            background:  #5c0754;
+            border-radius: 10px;
+        }
+        .back-btn {
+            background-color: #5bc0be;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        .back-btn:hover {
+            background-color: #1c7c8c;
+        }
+        table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #5bc0be;
+        }
+        .alert {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Detection Results</h1>
+        <div class="results-box">
+            <h2>File Scanned: {{ filename }}</h2>
+            {% if results %}
+                <table>
+                    <tr>
+                        <th>Detection</th>
+                    </tr>
+                    {% for result in results %}
+                        <tr>
+                            <td class="alert">{{ result }}</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p>No threats detected. Your file is safe! ✅</p>
+            {% endif %}
+            <a href="/signdetect" class="back-btn">Scan Another File</a>
+            <a href="/" class="back-btn">Home</a>
+        </div>
+    </div>
+</body>
+</html>

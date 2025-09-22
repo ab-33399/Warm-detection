@@ -1,0 +1,186 @@
+<!-- Overall website  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worm Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="navbar-header">
+            <i class="fas fa-shield-alt"></i> <!-- FontAwesome shield icon (malware/cybersecurity) -->
+            <h1 class="title">DualDetect</h1>
+        </div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#images-section">Categories</a></li>
+            <li><a href="#description-section">Description</a></li>
+            <li><a href="{{ url_for('analysis') }}">Analysis</a></li>
+            <li><a href="/signdetect">Signature-Based</a></li>
+            <li><a href="/detection">Anamoly-Based</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Home Section -->
+   <!-- Home Section -->
+
+
+<section id="home">
+    <section id="home1">
+        <div class="home-content">
+            <h1 id="worm-title">Worm Detection</h1>
+            <i id="malware-icon" class="fas fa-skull-crossbones"></i>  <!-- Malware icon -->
+        </div>
+    </section>
+
+    <!-- Abstract Button -->
+    <button id="abstract-btn">Abstract</button>
+
+    <!-- Abstract Text -->
+    <p id="abstract-text" class="hidden">
+        Worm Detection combines anomaly-based and signature-based techniques.    
+        Signature-based detection uses known worm signatures for precise identification.  
+        Anomaly-based detection identifies unusual patterns in network traffic. 
+        Combining both methods strengthens cybersecurity against evolving malware.
+    </p>
+</section>
+
+
+
+
+    <!-- Images Section -->
+    <section id="images-section" class="background">
+        <div class="worm-container">
+            <img src="{{ url_for('static', filename='nimda.jpg') }}" alt="Nimda">
+            <h3>Nimda</h3>
+            <button onclick="showDescription('nimda')">Read More</button>
+        </div>
+        <div class="worm-container">
+            <img src="{{ url_for('static', filename='code_red1.webp') }}" alt="Code Red 1">
+            <h3>Code Red</h3>
+            <button onclick="showDescription('code_red1')">Read More</button>
+        </div>
+        <div class="worm-container">
+            <img src="{{ url_for('static', filename='slammer.jpeg') }}" alt="Slammer">
+            <h3>Slammer</h3>
+            <button onclick="showDescription('slammer')">Read More</button>
+        </div>
+        <div class="worm-container">
+            <img src="{{ url_for('static', filename='witty.png') }}" alt="Witty">
+            <h3>Witty</h3>
+            <button onclick="showDescription('witty')">Read More</button>
+        </div>
+        <div class="worm-container">
+            <img src="{{ url_for('static', filename='blas.jpg') }}" alt="Nimda">
+            <h3>Blaster Worm</h3>
+            <button onclick="showDescription('blas')">Read More</button>
+        </div>
+        <div class="worm-container">
+            <img src="{{ url_for('static', filename='wa.jpg') }}" alt="Code Red 1">
+            <h3>WannaCry</h3>
+            <button onclick="showDescription('wa')">Read More</button>
+        </div>
+        <div class="worm-container">
+            <img src="{{ url_for('static', filename='conf.jpeg') }}" alt="Slammer">
+            <h3>Conficker Worm</h3>
+            <button onclick="showDescription('conf')">Read More</button>
+        </div>
+        <div class="worm-container">
+            <img src="{{ url_for('static', filename='sass.png') }}" alt="Witty">
+            <h3>Sasser Worm</h3>
+            <button onclick="showDescription('sasser')">Read More</button>
+        </div>
+    </section>
+
+    <!-- Description Section -->
+    <section id="description-section">
+        
+        <div id="nimda-desc" class="worm-desc">
+            <h3>Nimda Worm</h3>
+            <p>The Nimda worm spreads through email attachments, network shares, and infected websites. 
+                It targets web servers and workstations, causing widespread network congestion. 
+                Nimda is known for its rapid propagation and ability to compromise system security.</p>
+        </div>
+        <div id="code_red1-desc" class="worm-desc">
+            <h3>Code Red 1</h3>
+            <p>Code Red 1 exploits a buffer overflow vulnerability in Microsoft's IIS web servers. 
+                It defaces websites and launches DDoS attacks on specific IP addresses. 
+                The worm caused significant disruption to internet traffic in 2001.</p>
+        </div>
+        <div id="slammer-desc" class="worm-desc">
+            <h3>Slammer Worm</h3>
+            <p>The Slammer worm targets Microsoft SQL Server and MSDE systems. 
+                It spreads rapidly, causing massive network slowdowns and server crashes. 
+                Slammer is notable for its speed, infecting 75,000 systems in just 10 minutes.</p>
+        </div>
+        <div id="witty-desc" class="worm-desc">
+            <h3>Witty Worm</h3>
+            <p>The Witty worm targets security software vulnerabilities, spreading in under 45 minutes. 
+                It randomly corrupts disk data, making recovery difficult. 
+                Witty is unique for its destructive payload and rapid spread.</p>
+        </div>
+        <div id="blas-desc" class="worm-desc">
+            <h3>Blaster Worm</h3>
+            <p>Also known as Lovsan, this worm exploited a Windows DCOM RPC 
+                vulnerability to spread and caused infected systems to display a shutdown message. It launched a DDoS attack against Microsofts website and disrupted 
+                critical services. The worms creator was later arrested and sentenced.</p>
+        </div>
+        <div id="wa-desc" class="worm-desc">
+            <h3>WannaCry Worm</h3>
+            <p>A ransomware worm that used the EternalBlue exploit to spread rapidly across Windows systems, encrypting files and demanding Bitcoin 
+                payments. It affected major institutions like the UKs NHS, FedEx, and banks, causing billions in damages</p>
+        </div>
+        <div id="conf-desc" class="worm-desc">
+            <h3>Conficker Worm</h3>
+            <p>A highly resilient worm that infected millions of computers by exploiting Windows vulnerabilities, 
+                disabling security features, and creating botnets. It spread through networks and removable drives, making it difficult to remove. Despite its widespread infection,
+                 its purpose remained unclear, but it posed a serious threat to cybersecurity..</p>
+        </div>
+        <div id="sasser-desc" class="worm-desc">
+            <h3>Sasser Worm</h3>
+            <p>Sasser (2004)  A Windows worm that spread automatically without user interaction by exploiting a vulnerability in the Local Security Authority Subsystem Service (LSASS). It caused computers to crash and reboot repeatedly, disrupting airlines, news agencies, and hospitals.
+                 The worms creator, a German teenager, was arrested.</p>
+        </div>
+    </section>
+
+    <script>
+        
+        // Show Abstract text on button click
+        document.getElementById("abstract-btn").addEventListener("click", function() {
+    let abstractText = document.getElementById("abstract-text");
+    abstractText.classList.toggle("visible");
+});
+
+
+document.querySelectorAll('.worm-container').forEach(container => {
+    container.addEventListener('click', function() {
+        if (this.classList.contains('selected')) {
+            this.classList.remove('selected'); // Remove highlight if already selected
+        } else {
+            document.querySelectorAll('.worm-container').forEach(item => {
+                item.classList.remove('selected'); // Remove from others
+            });
+            this.classList.add('selected'); // Add highlight to clicked one
+        }
+    });
+});
+
+
+
+        // Redirect to description when "Read More" is clicked
+        function showDescription(wormName) {
+            window.location.href = "#description-section";
+            document.querySelectorAll(".worm-desc").forEach(desc => desc.style.display = "none");
+            document.getElementById(wormName + "-desc").style.display = "block";
+        }
+        
+    </script>
+
+</body>
+</html>
